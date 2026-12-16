@@ -1,5 +1,5 @@
 diff --git a/nspr/pr/include/md/_linux.h b/nspr/pr/include/md/_linux.h
-index ad57d08..57877b8 100644
+index 49c9fb7..d073c31 100644
 --- a/nspr/pr/include/md/_linux.h
 +++ b/nspr/pr/include/md/_linux.h
 @@ -105,6 +105,15 @@
@@ -17,16 +17,16 @@ index ad57d08..57877b8 100644
 +#else
  #define _PR_HAVE_ATOMIC_OPS
  #define _MD_INIT_ATOMIC()
- extern PRInt32 _PR_x86_AtomicIncrement(PRInt32 *val);
-@@ -116,6 +125,7 @@ extern PRInt32 _PR_x86_AtomicAdd(PRInt32 *ptr, PRInt32 val);
- extern PRInt32 _PR_x86_AtomicSet(PRInt32 *val, PRInt32 newval);
- #define _MD_ATOMIC_SET                _PR_x86_AtomicSet
+ extern PRInt32 _PR_x86_AtomicIncrement(PRInt32* val);
+@@ -116,6 +125,7 @@ extern PRInt32 _PR_x86_AtomicAdd(PRInt32* ptr, PRInt32 val);
+ extern PRInt32 _PR_x86_AtomicSet(PRInt32* val, PRInt32 newval);
+ #define _MD_ATOMIC_SET _PR_x86_AtomicSet
  #endif
 +#endif
  
  #if defined(__ia64__)
  #define _PR_HAVE_ATOMIC_OPS
-@@ -131,6 +141,15 @@ extern PRInt32 _PR_ia64_AtomicSet(PRInt32 *val, PRInt32 newval);
+@@ -131,6 +141,15 @@ extern PRInt32 _PR_ia64_AtomicSet(PRInt32* val, PRInt32 newval);
  #endif
  
  #if defined(__x86_64__)
@@ -41,15 +41,12 @@ index ad57d08..57877b8 100644
 +#else
  #define _PR_HAVE_ATOMIC_OPS
  #define _MD_INIT_ATOMIC()
- extern PRInt32 _PR_x86_64_AtomicIncrement(PRInt32 *val);
-@@ -142,6 +161,7 @@ extern PRInt32 _PR_x86_64_AtomicAdd(PRInt32 *ptr, PRInt32 val);
- extern PRInt32 _PR_x86_64_AtomicSet(PRInt32 *val, PRInt32 newval);
- #define _MD_ATOMIC_SET                _PR_x86_64_AtomicSet
+ extern PRInt32 _PR_x86_64_AtomicIncrement(PRInt32* val);
+@@ -142,6 +161,7 @@ extern PRInt32 _PR_x86_64_AtomicAdd(PRInt32* ptr, PRInt32 val);
+ extern PRInt32 _PR_x86_64_AtomicSet(PRInt32* val, PRInt32 newval);
+ #define _MD_ATOMIC_SET _PR_x86_64_AtomicSet
  #endif
 +#endif
  
  #if defined(__loongarch__)
  #if defined(__GNUC__)
--- 
-2.32.1 (Apple Git-133)
-
