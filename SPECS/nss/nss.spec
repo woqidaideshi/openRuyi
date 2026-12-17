@@ -19,19 +19,18 @@
 %{nil}
 
 Name:           nss
-Version:        3.134
+Version:        3.135
 Release:        %autorelease
 Summary:        Network Security Services
 License:        MPL-2.0
 URL:            https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS
 VCS:            hg:https://hg.mozilla.org/projects/nss
-#!RemoteAsset:  sha256:bb3b300b457f44da9a9486917c3b33bbc5935ae3cdf60aa759a6880889439c50
-Source:         https://ftp.mozilla.org/pub/security/nss/releases/NSS_%{gsub %{version} [.] _}_RTM/src/nss-%{version}.tar.gz
+#!RemoteAsset:  sha256:47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819
+Source:         https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_135_RTM/src/nss-3.135.tar.gz
 BuildSystem:    autotools
 
 # We don't have network in our build environment
-Patch2000:      2000-skip-ocsp-policy-check-in-offline-build.patch
-Patch2001:      2001-Make-dbtests-certutil-K-timeout-configurable.patch
+Patch2000:      2000-Make-dbtests-certutil-K-timeout-configurable.patch
 
 BuildOption(build):  -C nss
 BuildOption(build):  all
