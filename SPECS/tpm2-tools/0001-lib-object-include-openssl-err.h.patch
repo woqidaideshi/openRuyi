@@ -1,0 +1,30 @@
+From f208f45fd38975f59867c18d63f18ceabf952124 Mon Sep 17 00:00:00 2001
+From: mms-it-ch <282922385+mms-it-ch@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 00:43:06 +0100
+Subject: [PATCH] lib/object: include <openssl/err.h>
+
+IMPLEMENT_PEM_read_bio() in lib/object.c expands to code using ERR_raise(),
+ERR_LIB_PEM and ERR_R_ASN1_LIB. These were only available through an
+indirect include of <openssl/err.h>; with OpenSSL 4.1 <openssl/pem.h> no
+longer includes it, so the file fails to build:
+
+  lib/object.c:28:1: error: implicit declaration of function 'ERR_raise'
+  lib/object.c:28:1: error: 'ERR_LIB_PEM' undeclared
+  lib/object.c:28:1: error: 'ERR_R_ASN1_LIB' undeclared
+
+Include <openssl/err.h> directly. This is harmless with older OpenSSL.
+
+Upstream-Status: Submitted [https://github.com/tpm2-software/tpm2-tools/pull/3642]
+---
+ lib/object.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/object.c b/lib/object.c
+index 17bf77a4a..75fa2b8b6 100644
+--- a/lib/object.c
++++ b/lib/object.c
+@@ -1,3 +1,4 @@
++#include <openssl/err.h>
+ #include <stdio.h>
+ 
+ #include "files.h"
